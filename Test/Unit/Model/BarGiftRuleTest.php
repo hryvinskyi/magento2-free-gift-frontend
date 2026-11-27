@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Hryvinskyi\FreeGiftFrontend\Test\Unit\Model;
 
 use Hryvinskyi\FreeGiftApi\Api\GiftRuleActionInterface;
+use Hryvinskyi\FreeGiftApi\Api\GiftsEnabledInterface;
 use Hryvinskyi\FreeGiftFrontend\Model\BarGiftRule;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Exception\NoSuchEntityException;
@@ -22,8 +23,8 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * The bar of a store shows the free gift goal of the chosen rule only while that rule can give the gift in the store:
- * it exists, gives gifts for every step of spending, belongs to the store's website, has a step to spend and the
- * store's local date lies within its dates, both days included
+ * the store gives free gifts at all, and the rule exists, gives gifts for every step of spending, belongs to the
+ * store's website, has a step to spend and the store's local date lies within its dates, both days included
  */
 class BarGiftRuleTest extends TestCase
 {
@@ -37,11 +38,16 @@ class BarGiftRuleTest extends TestCase
      *     What differs from a rule that can give the gift in the store
      * @param bool $exists Whether the chosen rule exists
      * @param bool $shown Whether the bar shows the rule's goal
+     * @param bool $giftsEnabled Whether the store gives free gifts
      * @return void
      */
     #[DataProvider('rules')]
-    public function testTheBarShowsOnlyARuleThatCanGiveTheGiftInTheStore(array $rule, bool $exists, bool $shown): void
-    {
+    public function testTheBarShowsOnlyARuleThatCanGiveTheGiftInTheStore(
+        array $rule,
+        bool $exists,
+        bool $shown,
+        bool $giftsEnabled = true
+    ): void {
         $saved = $this->createMock(RuleInterface::class);
         $saved->method('getIsActive')->willReturn(true);
         $saved->method('getSimpleAction')->willReturn($rule['action'] ?? GiftRuleActionInterface::CODE);
@@ -74,22 +80,29 @@ class BarGiftRuleTest extends TestCase
             static fn (mixed $scope): \DateTime => new \DateTime($scope === self::STORE_ID ? self::TODAY : '1970-01-01')
         );
 
-        $shownRule = (new BarGiftRule($config, $repository, $timezone))->of($store);
+        $gifts = $this->createMock(GiftsEnabledInterface::class);
+        $gifts->method('inStore')->willReturnCallback(
+            static fn (int $storeId): bool => $storeId === self::STORE_ID ? $giftsEnabled : true
+        );
+
+        $shownRule = (new BarGiftRule($config, $repository, $timezone, $gifts))->of($store);
 
         self::assertSame($shown ? $saved : null, $shownRule);
     }
 
     /**
      * @return array<string, array{
-     *     array{action?: string, websiteIds?: list<int|string>, step?: int|float, from?: string, to?: string},
-     *     bool,
-     *     bool
+     *     0: array{action?: string, websiteIds?: list<int|string>, step?: int|float, from?: string, to?: string},
+     *     1: bool,
+     *     2: bool,
+     *     3?: bool
      * }>
      */
     public static function rules(): array
     {
         return [
             'a rule that can give the gift in the store' => [[], true, true],
+            'a store that gives no free gifts' => [[], true, false, false],
             'a rule that no longer exists' => [[], false, false],
             'a rule with another action' => [['action' => 'by_percent'], true, false],
             'a rule of another website' => [['websiteIds' => ['2']], true, false],

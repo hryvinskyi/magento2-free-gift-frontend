@@ -2,7 +2,7 @@
     "name": "hryvinskyi/magento2-free-gift-frontend",
     "description": "Storefront of the free gift modules: the amount each cart has spent towards its gift rules in the cart customer-data section, the free gift goal of the cart progress bar, and a view model that tells a gift line from a bought one on the cart page.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "MIT",
     "authors": [
         {
@@ -12,8 +12,8 @@
     ],
     "require": {
         "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
-        "hryvinskyi/magento2-free-gift": "^1.0",
-        "hryvinskyi/magento2-free-gift-api": "^1.0",
+        "hryvinskyi/magento2-free-gift": "^1.1",
+        "hryvinskyi/magento2-free-gift-api": "^1.1",
         "hryvinskyi/magento2-cart-progress-bar": "^1.0",
         "magento/framework": "*",
         "magento/module-catalog": "*",

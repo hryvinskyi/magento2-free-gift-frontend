@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Hryvinskyi\FreeGiftFrontend\Model;
 
 use Hryvinskyi\FreeGiftApi\Api\GiftRuleActionInterface;
+use Hryvinskyi\FreeGiftApi\Api\GiftsEnabledInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
@@ -21,10 +22,11 @@ use Magento\Store\Model\ScopeInterface;
 /**
  * The gift rule a store view chose for its bar, kept only while it can give its gift in that store
  *
- * The goal is enabled for the store, and the chosen rule exists, is active, gives gifts for every step of spending,
- * belongs to the store's website, has a step to spend and runs on the store's local date: on or after its from date
- * and on or before its to date, a rule without a date being open on that side, as the cart applies its rules. A rule
- * that fails any of these shows no goal, so the bar never promises a gift the store cannot give.
+ * The store gives free gifts, the goal is enabled for the store, and the chosen rule exists, is active, gives gifts
+ * for every step of spending, belongs to the store's website, has a step to spend and runs on the store's local date:
+ * on or after its from date and on or before its to date, a rule without a date being open on that side, as the cart
+ * applies its rules. A store or a rule that fails any of these shows no goal, so the bar never promises a gift the
+ * store cannot give.
  */
 class BarGiftRule implements BarGiftRuleInterface
 {
@@ -37,11 +39,13 @@ class BarGiftRule implements BarGiftRuleInterface
      * @param ScopeConfigInterface $scopeConfig Reads the store's settings
      * @param RuleRepositoryInterface $ruleRepository Reads cart price rules
      * @param TimezoneInterface $timezone Gives the local date of a store
+     * @param GiftsEnabledInterface $giftsEnabled Tells whether a store gives free gifts
      */
     public function __construct(
         private readonly ScopeConfigInterface $scopeConfig,
         private readonly RuleRepositoryInterface $ruleRepository,
-        private readonly TimezoneInterface $timezone
+        private readonly TimezoneInterface $timezone,
+        private readonly GiftsEnabledInterface $giftsEnabled
     ) {
     }
 
@@ -51,7 +55,9 @@ class BarGiftRule implements BarGiftRuleInterface
     public function of(StoreInterface $store): ?RuleInterface
     {
         $storeId = (int)$store->getId();
-        if (!$this->scopeConfig->isSetFlag(self::XML_PATH_ENABLED, ScopeInterface::SCOPE_STORE, $storeId)) {
+        if (!$this->giftsEnabled->inStore($storeId)
+            || !$this->scopeConfig->isSetFlag(self::XML_PATH_ENABLED, ScopeInterface::SCOPE_STORE, $storeId)
+        ) {
             return null;
         }
 
