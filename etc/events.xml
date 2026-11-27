@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- Global: rules are saved and deleted in the admin. -->
+    <event name="salesrule_rule_save_after">
+        <observer name="hryvinskyi_free_gift_frontend_clean_bar_cache"
+                  instance="Hryvinskyi\FreeGiftFrontend\Observer\CleanBarCacheOnGiftRuleChange"/>
+    </event>
+    <event name="salesrule_rule_delete_after">
+        <observer name="hryvinskyi_free_gift_frontend_clean_bar_cache"
+                  instance="Hryvinskyi\FreeGiftFrontend\Observer\CleanBarCacheOnGiftRuleChange"/>
+    </event>
+</config>
