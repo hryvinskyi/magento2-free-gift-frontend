@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-11-28
+
+### Added
+- A **Free gift** badge on every gift line, on any theme built on Magento Blank or Luma: in the price area of the
+  minicart line, and under the name of the cart page line together with the store's gift line note.
+- Styles for the badge and the note, recoloured by a theme through CSS custom properties.
+- On a gift line, the quantity field and the edit, remove and move-to-wish-list actions are hidden in the minicart and
+  on the cart page.
+
 ## [1.2.0] - 2026-11-28
 
 ### Added

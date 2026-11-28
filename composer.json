@@ -1,8 +1,8 @@
 {
     "name": "hryvinskyi/magento2-free-gift-frontend",
-    "description": "Storefront of the free gift modules: the amount each cart has spent towards its gift rules and the mark of each gift line in the cart customer-data section, the free gift goal of the cart progress bar, and a view model that tells a gift line from a bought one on the cart page.",
+    "description": "Storefront of the free gift modules: the amount each cart has spent towards its gift rules and the mark of each gift line in the cart customer-data section, the free gift goal of the cart progress bar, and a free gift badge on every gift line of the minicart and the cart page, on any theme built on Magento Blank or Luma.",
     "type": "magento2-module",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "license": "MIT",
     "authors": [
         {

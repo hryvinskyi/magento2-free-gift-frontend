@@ -1,0 +1,20 @@
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<!-- The badge of a minicart line a gift rule put in the cart; `item` is the line the minicart renders -->
+<!-- ko if: item.is_free_gift -->
+<span class="free-gift-badge">
+    <svg class="free-gift-badge-icon" viewBox="0 0 24 24" width="14" height="14"
+         aria-hidden="true" focusable="false">
+        <path fill="currentColor"
+              d="M20 7h-2.18A3 3 0 0 0 12 3.76 3 3 0 0 0 6.18 7H4a2 2 0 0 0-2 2v2a1 1 0 0 0 1 1h8V7h2v5h8
+                 a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2ZM9 7a1 1 0 1 1 1-1v1Zm6 0h-1V6a1 1 0 1 1 1 1Z
+                 M4 14v5a2 2 0 0 0 2 2h5v-7Zm9 7h5a2 2 0 0 0 2-2v-5h-7Z"></path>
+    </svg>
+    <span class="free-gift-badge-text" data-bind="i18n: 'Free gift'"></span>
+</span>
+<!-- /ko -->

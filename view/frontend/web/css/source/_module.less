@@ -1,0 +1,76 @@
+/*
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+//
+//  Variables
+//  ---------------------------------------------
+//  A theme recolours the badge through the custom properties --free-gift-badge-background, --free-gift-badge-color,
+//  --free-gift-badge-icon-color and --free-gift-note-color, without overriding a template
+
+@free-gift-badge__background: #333;
+@free-gift-badge__color: #fff;
+@free-gift-badge__icon-color: #f5b400;
+
+//
+//  Common
+//  ---------------------------------------------
+
+& when (@media-common = true) {
+    .free-gift-badge {
+        align-items: center;
+        background: var(--free-gift-badge-background, @free-gift-badge__background);
+        border-radius: 999px;
+        color: var(--free-gift-badge-color, @free-gift-badge__color);
+        display: inline-flex;
+        font-size: 11px;
+        font-weight: 700;
+        gap: 5px;
+        letter-spacing: .08em;
+        line-height: 1.2;
+        margin: 0 0 6px;
+        padding: 4px 10px 4px 8px;
+        text-transform: uppercase;
+        vertical-align: middle;
+        white-space: nowrap;
+
+        .free-gift-badge-icon {
+            color: var(--free-gift-badge-icon-color, @free-gift-badge__icon-color);
+            flex: none;
+        }
+    }
+
+    .minicart-items .product-item-pricing .free-gift-badge {
+        margin-right: 8px;
+    }
+
+    .free-gift-line {
+        margin: 8px 0 0;
+    }
+
+    .free-gift-line-note {
+        color: var(--free-gift-note-color, inherit);
+        font-weight: 600;
+        margin: 2px 0 0;
+    }
+
+    //  A gift line keeps the quantity the rule gave and leaves the cart only through the rule, so its quantity
+    //  field and its edit, remove and move-to-wish-list actions are hidden
+    .minicart-items .product-item:has(.free-gift-badge) {
+        .details-qty,
+        .product.actions {
+            display: none;
+        }
+    }
+
+    .cart.item:has(.free-gift-line) {
+        .col.qty .field.qty,
+        .item-actions .action-edit,
+        .item-actions .action-delete,
+        .item-actions .action-towishlist {
+            display: none;
+        }
+    }
+}
