@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-11-28
+
+### Added
+- Every line of the `cart` customer-data section carries `is_free_gift`: `true` for a line a gift rule put in the
+  cart, `false` for a line the shopper bought, so a theme's minicart can show a gift line as a gift.
+
 ## [1.1.0] - 2026-11-27
 
 ### Changed

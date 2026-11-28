@@ -1,6 +1,6 @@
 # Magento 2 Free Gift Frontend
 
-The storefront side of the free gift modules: the amount each cart has spent towards its gift rules, in the `cart` customer-data section; the free gift goal of the cart progress bar; and a view model that tells a gift line from a bought one on the cart page.
+The storefront side of the free gift modules: the amount each cart has spent towards its gift rules and the mark of each gift line, in the `cart` customer-data section; the free gift goal of the cart progress bar; and a view model that tells a gift line from a bought one on the cart page.
 
 ## What it does for a store
 
@@ -23,6 +23,12 @@ The storefront side of the free gift modules: the amount each cart has spent tow
   The goal shows only while the store view gives free gifts at all (**General › Free Gifts**, `free_gift/general/enabled`, read through `GiftsEnabledInterface`) and the chosen rule exists, is active, has the action **Free gift for every X spent**, belongs to the store's website, has a spend step and runs on the store view's local date: on or after its **From** date and on or before its **To** date, both days included, an empty date leaving that side open, as the cart applies the rule. Otherwise the store has no free gift goal, and the bar never promises a gift the store cannot give. A rule without gift SKUs, a gift missing from the catalog and a gift without a small image give a goal without an image, never the catalog's placeholder.
 - **Full-page cache safe.** Everything printed into a page is the same for every visitor of the store; the shopper's own amount arrives with the customer-data section. The gift image is resolved once per page-cache miss.
 - **Cached pages follow the rule.** Deleting a cart price rule whose action is **Free gift for every X spent**, or saving one with a change the bar shows, cleans every cached page that holds the bar, through the bar's `BarCacheInterface::clean()`; a rule that had that action before the save counts too. The changes the bar shows are the action, the active flag, the spend per step, the From and To dates, the websites and the gift SKUs (a gift rule saved from the rule form carries its SKUs, so that save always cleans). A new step, new dates, a deactivated rule or a new gift SKU therefore show on the next page view. A save that changes nothing else, such as the one the store makes on every order to count the rule's uses, cleans nothing, and neither does a change to any other rule.
+- **Gift lines in the minicart.** Every line of the `cart` customer-data section carries `is_free_gift`: `true` for a line a gift rule put in the cart, `false` for a line the shopper bought. The minicart renders its lines from the section, so a theme's minicart item template tells a gift line by this key. The module ships no template.
+
+  ```json
+  { "items": [ { "product_name": "Flexible Lamp", "is_free_gift": true } ] }
+  ```
+
 - **Gift lines on the cart page.** The view model `Hryvinskyi\FreeGiftFrontend\ViewModel\CartGiftLine` answers `isGift($item)` for a cart line and gives `note()`: the gift line note of the current store view, unescaped, or an empty string. The module ships no template: a theme's cart item template uses the view model.
 
 ## Requirements
@@ -89,5 +95,6 @@ and use it in the template:
 |---|---|
 | `providers` of `Hryvinskyi\CartProgressBar\Model\Goals` (frontend) | item `free_gift`, `Model\FreeGiftGoalProvider` |
 | plugin on `Magento\Checkout\CustomerData\Cart::getSectionData` (frontend, after) | adds `free_gift_spent` to the `cart` section |
+| plugin on `Magento\Checkout\CustomerData\ItemPoolInterface::getItemData` (frontend, after) | adds `is_free_gift` to each line of the `cart` section |
 | observer on `salesrule_rule_save_after` and `salesrule_rule_delete_after` (global) | `Observer\CleanBarCacheOnGiftRuleChange`: cleans the bar's cached pages after a gift rule changes what the bar shows, or is deleted |
 | `imageDisplayArea` of `Model\GiftImage` | `product_small_image` |

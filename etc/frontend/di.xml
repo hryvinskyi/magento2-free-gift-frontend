@@ -20,4 +20,9 @@
         <plugin name="hryvinskyi_free_gift_frontend_add_gift_spent"
                 type="Hryvinskyi\FreeGiftFrontend\Plugin\AddGiftSpentToCartSection"/>
     </type>
+
+    <type name="Magento\Checkout\CustomerData\ItemPoolInterface">
+        <plugin name="hryvinskyi_free_gift_frontend_mark_gift_line"
+                type="Hryvinskyi\FreeGiftFrontend\Plugin\MarkGiftLineInCartSection"/>
+    </type>
 </config>
